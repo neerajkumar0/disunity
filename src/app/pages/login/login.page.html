@@ -1,0 +1,44 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Disunity</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-grid>
+    <ion-row>
+      <ion-col  class="ion-justify-content-center">
+        <div class="welcome">
+          <div class="header">
+            <ion-card>
+            <!-- <img class="image" alt="playdate" src="assets/playdate.png" /> -->
+              <ion-card-header>
+                <ion-card-subtitle>Lets make it happen</ion-card-subtitle>
+              </ion-card-header>
+            </ion-card>
+          </div>
+          <div class="form_div">
+            <form novalidate [formGroup]="credentials" (ngSubmit)="login()">
+              <ion-item fill="solid" class="ion-margin-top" >
+                <ion-input appAutofill autocomplete="email" type="email" placeholder="Email" formControlName="email"></ion-input>
+                <ion-note slot="error" *ngIf="(email?.dirty || email?.touched && email?.errors)">
+                  Email is invalid
+                </ion-note>
+              </ion-item>
+          
+              <ion-item fill="solid" class="ion-margin-top">
+                <ion-input appAutofill  type="password" placeholder="Password" autocomplete="current-password" formControlName="password"></ion-input>
+                <ion-note slot="error" *ngIf="(password?.dirty || password?.touched && password?.errors)">
+                  Password needs to be 6 characters
+                </ion-note>
+              </ion-item>
+          
+              <ion-button color="secondary" expand="full" type="submit" [disabled]="!credentials.valid">Login</ion-button>
+              <ion-button color="secondary" expand="full" type="button" (click)="register()">register</ion-button>
+            </form>
+          </div>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

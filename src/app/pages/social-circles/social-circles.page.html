@@ -1,0 +1,80 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="close()">
+        <ion-icon name="close" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>{{ viewTitle }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="save()">
+        <ion-icon name="checkmark" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-card>
+    <ion-card-content>
+  <ion-row class="header-row">
+    <ion-col >
+      Social Circles
+    </ion-col>
+    <ion-col size="3" (click)="addNewCircle()">
+      Add Circle
+    </ion-col>
+
+  </ion-row>
+  <ion-row *ngFor="let circle of circles;">
+    <ion-col (click)="editCircle(circle)">
+      {{circle.name}} 
+      <!-- {{circle.count}} -->
+    </ion-col>
+    <ion-col size="2">
+      <button ion-button item-end (click)="editCircle(circle)">
+        Edit
+      </button>
+    </ion-col>
+    <ion-col size="3">
+      <button ion-button item-end color="danger" (click)="deleteCircle(circle)">
+        Delete
+      </button>
+    </ion-col>
+  </ion-row>"
+    </ion-card-content>
+</ion-card>
+
+
+<ion-card>
+  <ion-card-content>
+    <ion-label position="stacked">My Friends</ion-label>
+    <div class="container">
+      <div class="tag-container">    
+        <div class="tag" *ngFor="let contact of friends">
+          {{contact.name}}
+            <ion-icon name="close-circle-outline" (click)="removeFriend(contact)"></ion-icon>
+        </div>        
+      </div>
+    </div>
+
+    <ion-searchbar placeholder="contacts"
+                  [(ngModel)]="searchTerm"
+                  showCancelButton="focus"
+                  animated></ion-searchbar>
+    <ion-list class="user_list">
+      <ion-item *ngFor="let contact of chatUsers | filter:searchTerm" (click)="addFriend(contact)">
+        <ion-label>{{contact.fullName}}         
+          <p>
+            Email - {{contact.email}}
+          </p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+    
+
+  </ion-card-content>
+</ion-card>
+
+
+</ion-content>

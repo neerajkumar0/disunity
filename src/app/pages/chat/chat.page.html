@@ -1,0 +1,108 @@
+<!-- <ion-split-pane  contentId="main-content"> -->
+<ion-menu contentId="main-content">
+  <ion-header>
+    <ion-toolbar>
+      <ion-title>Select Circle</ion-title>
+    </ion-toolbar>
+  </ion-header>
+  <ion-content class="ion-padding" *ngIf="profileLoaded">
+    <ion-menu-toggle>
+    <ion-row *ngFor="let chat of myChats; let i = index; ">
+      <ion-col (click)="openChat(i)">
+        {{chat.name}}
+      </ion-col>
+    </ion-row>
+  </ion-menu-toggle>
+  </ion-content>
+</ion-menu>
+<div class="ion-page" id="main-content">
+<ion-header>
+  <ion-toolbar color="light">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+      <div class="preview">        
+        <ion-avatar>
+          <img *ngIf="profile?.imageURL; else placeholder_avatar;" [src]="profile.imageURL" />
+          <ng-template #placeholder_avatar>
+            <div class="fallback">
+              <p>Select Avatar</p>
+            </div>
+          </ng-template>
+        </ion-avatar>
+        <ion-title *ngIf="profileLoaded">({{activeChatName}})</ion-title>        
+      </div>
+
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="mySocialCircles()">    
+        <div class="button_inner">
+          <ion-icon name="color-filter-outline">ChatGroup</ion-icon>
+        </div>    
+      </ion-button>
+      <ion-button fill="clear" (click)="editProfile()">    
+        <div class="button_inner">
+          <ion-icon name="person-circle-outline">Profile</ion-icon>
+        </div>    
+      </ion-button>
+      <ion-button fill="clear" (click)="logout()">    
+        <div class="button_inner">
+          <ion-icon name="log-out-outline">Logout</ion-icon>
+        </div>    
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  
+</ion-header>
+  <ion-content #content id="content" class="ion-padding" [scrollEvents]="true" scrollDownOnLoad="true" (change)="scrollToBottomOnInit()" 
+  [ngStyle]="{'--background': 'url(' + profile.bgImageURL + ')'}" >
+      <!-- <ion-grid class="messages-container"> -->
+      <ion-row *ngFor="let message of messages; let i = index; " (change)="scrollToBottomOnInit()" >
+        <br>
+        <ion-col size="auto" class="message" 
+        [ngClass]="message.myMessage ? 'my_message' : 'other_message'" >
+
+        <b class="msg_from">
+          {{message.fromName}}
+        </b><br>
+        <div><span class="msg_text" >{{message.msg}}</span></div>
+        <!-- [innerHTML] = "msg | linkifyDirective | sanitizeHTML" -->
+        <div class="time ion-text-right"><br>{{ message.createdAt.toMillis() | date:'short' }}</div>
+        </ion-col>
+      <!-- </div> -->
+      </ion-row>
+    <!-- </ion-grid> -->
+    
+  </ion-content>
+<!-- </div> -->
+
+  <ion-footer>
+    <ion-toolbar color="light">
+      <ion-row class="fbuttons ion-align-items-center">
+        <ion-col size="9" class="type_area">
+          <ion-textarea autoGrow="true" class="message-input" rows="1" maxLength="500" [(ngModel)]="newMsg" (keyup.enter)="sendMessageL()">
+          </ion-textarea>
+        </ion-col>
+        <ion-col size="2">
+          <ion-button expand="block" fill="clear" color="primary" [disabled]="newMsg === ''" [disabled]="activeChatCircle === ''"
+            class="msg-btn" (click)="sendMessage()">
+            <div class="button_inner">
+              <ion-icon name="send" slot="icon-only"></ion-icon>  
+              <ion-label class="button_text">send</ion-label> 
+            </div>   
+          </ion-button>
+        </ion-col>
+        <ion-col size="1">
+          <ion-button expand="block" fill="clear" class="autoMode" (click)="autoSendMsg()"
+              [ngClass]="autosend ? 'autoOn' : 'autoOff'" >
+              <div class="button_inner">
+                <ion-icon name="invert-mode-outline"></ion-icon>
+                <ion-label class="button_text">auto</ion-label>
+              </div>            
+          </ion-button>
+        </ion-col>
+      </ion-row>
+  <!-- <ion-button (click)="scrollToBottomOnInit()">down</ion-button> -->
+    </ion-toolbar>
+  </ion-footer>
+</div>
+<!-- </ion-split-pane> -->

@@ -1,0 +1,63 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="close()">
+        <ion-icon name="close" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Profile</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="save()">
+        <ion-icon name="checkmark" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-row>
+    <ion-col size="6">
+      <div class="preview">
+        <ion-avatar (click)="changeImage()">
+          <img *ngIf="profile?.imageURL; else placeholder_avatar;" [src]="profile.imageURL" />
+          <ng-template #placeholder_avatar>
+            <div class="fallback">
+              <p>Select Avatar</p>
+            </div>
+          </ng-template>
+        </ion-avatar>
+      </div>
+    </ion-col>
+    <br>
+    <ion-col size="6">
+      <div class="preview">
+        <ion-avatar (click)="selectBackgroundImage()">
+          <img *ngIf="profile?.bgImageURL; else placeholder_avatar;" [src]="profile.bgImageURL" />
+          <ng-template #placeholder_avatar>
+            <div class="fallback">
+              <p>Select Background</p>
+            </div>
+          </ng-template>
+        </ion-avatar>
+      </div>
+    </ion-col>
+  </ion-row>
+  
+  
+<div class="profile_form_div">
+    <ion-card>
+        <ion-item class="inpt_lbl">
+          <ion-label position="stacked" class="bold_lbl">Name</ion-label>
+          <ion-input type="text" [(ngModel)]="profile.fullName"></ion-input>
+        </ion-item>
+        <ion-item class="inpt_lbl" >
+          <ion-label position="stacked" class="bold_lbl">Gender</ion-label>
+          <ion-input type="text" [(ngModel)]="profile.gender"></ion-input>
+        </ion-item>
+        <ion-item class="inpt_lbl" >
+          <ion-label position="stacked" class="bold_lbl">Year of Birth</ion-label>
+          <ion-input type="text" [(ngModel)]="profile.yob"></ion-input>
+        </ion-item>
+    </ion-card>
+  </div>
+</ion-content>
